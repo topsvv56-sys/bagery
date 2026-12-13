@@ -121,10 +121,15 @@ class _HomePageState extends State<HomePage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('ສະບາຍດີ 👋',
-                                  style: TextStyle(color: AppColors.mocha, fontSize: 15)),
                               Text(
-                                'Sweet Crumb Bakery',
+                                'ສະບາຍດີ 👋',
+                                style: TextStyle(
+                                  color: AppColors.mocha,
+                                  fontSize: 15,
+                                ),
+                              ),
+                              Text(
+                                'Sweets Crumb Bakery',
                                 style: TextStyle(
                                   color: AppColors.cocoa,
                                   fontSize: 26,
@@ -137,7 +142,10 @@ class _HomePageState extends State<HomePage> {
                         CircleAvatar(
                           radius: 24,
                           backgroundColor: AppColors.butter,
-                          child: const Icon(Icons.storefront, color: AppColors.caramel),
+                          child: const Icon(
+                            Icons.storefront,
+                            color: AppColors.caramel,
+                          ),
                         ),
                       ],
                     ),
@@ -145,7 +153,10 @@ class _HomePageState extends State<HomePage> {
 
                   // ---------- ค้นหา ----------
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 8,
+                    ),
                     child: SearchField(
                       controller: _searchCtrl,
                       hint: 'ຄົ້ນຫາເຂົ້າໜົມທີ່ທ່ານມັກ...',
@@ -230,20 +241,29 @@ class _HomePageState extends State<HomePage> {
                                 decoration: BoxDecoration(
                                   color: AppColors.white,
                                   borderRadius: BorderRadius.circular(20),
-                                  border: Border.all(color: AppColors.butter, width: 1.5),
+                                  border: Border.all(
+                                    color: AppColors.butter,
+                                    width: 1.5,
+                                  ),
                                 ),
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     CircleAvatar(
                                       backgroundColor: AppColors.butter,
-                                      child: Icon(_categoryIcons[c], color: AppColors.caramel),
+                                      child: Icon(
+                                        _categoryIcons[c],
+                                        color: AppColors.caramel,
+                                      ),
                                     ),
                                     const SizedBox(height: 6),
-                                    Text(c,
-                                        style: const TextStyle(
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.cocoa)),
+                                    Text(
+                                      c,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.cocoa,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -254,12 +274,19 @@ class _HomePageState extends State<HomePage> {
                   ),
 
                   // ---------- แนะนำ ----------
-                  _SectionTitle('ເມນູແນະນຳ', action: 'ເບິ່ງທັງໝົດ', onAction: widget.onSeeAll),
+                  _SectionTitle(
+                    'ເມນູແນະນຳ',
+                    action: 'ເບິ່ງທັງໝົດ',
+                    onAction: widget.onSeeAll,
+                  ),
                   SizedBox(
                     height: 250,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 4,
+                      ),
                       itemCount: featured.take(5).length,
                       separatorBuilder: (_, _) => const SizedBox(width: 14),
                       itemBuilder: (context, i) {
@@ -281,8 +308,9 @@ class _HomePageState extends State<HomePage> {
 
                   // ---------- ราคาประหยัด ----------
                   const _SectionTitle('ເຂົ້າໜົມລາຄາສະບາຍກະເປົາ'),
-                  for (final p in [..._products]
-                    ..sort((a, b) => a.price.compareTo(b.price)))
+                  for (final p in [
+                    ..._products,
+                  ]..sort((a, b) => a.price.compareTo(b.price)))
                     if (p.price <= 25000)
                       Padding(
                         padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
@@ -300,10 +328,16 @@ class _HomePageState extends State<HomePage> {
                                 child: ProductImage(p.image),
                               ),
                             ),
-                            title: Text(p.name,
-                                style: const TextStyle(fontWeight: FontWeight.bold)),
-                            subtitle: Text('ຍັງເຫຼືອ ${p.stock} ອັນ',
-                                style: const TextStyle(color: AppColors.mocha)),
+                            title: Text(
+                              p.name,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            subtitle: Text(
+                              'ຍັງເຫຼືອ ${p.stock} ອັນ',
+                              style: const TextStyle(color: AppColors.mocha),
+                            ),
                             trailing: Text(
                               formatPrice(p.price),
                               style: const TextStyle(

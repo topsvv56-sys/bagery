@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
@@ -109,7 +111,49 @@ class DatabaseHelper {
       whereArgs: args.isEmpty ? null : args,
       orderBy: 'id',
     );
-    return rows.map(Product.fromMap).toList();
+    final localProducts = rows.map(Product.fromMap).toList();
+
+    // ດຶງສະຖານະເປີດ-ປິດເມນູລ່າສຸດຈາກຫຼັງບ້ານ (http://localhost:3000/api/products)
+    try {
+      final res = await http
+          .get(Uri.parse('http://localhost:3000/api/products'))
+          .timeout(const Duration(seconds: 2));
+      if (res.statusCode == 200) {
+        final json = jsonDecode(res.body) as Map<String, dynamic>;
+        final serverList = (json['data'] as List<dynamic>? ?? []);
+        final Map<int, Map<String, dynamic>> byId = {};
+        final Map<String, Map<String, dynamic>> byName = {};
+        for (final item in serverList) {
+          if (item is Map<String, dynamic>) {
+            final id = item['id'];
+            final name = item['name'];
+            if (id is int) byId[id] = item;
+            if (name is String) byName[name] = item;
+          }
+        }
+
+        return localProducts.map((p) {
+          final srv = (p.id != null ? byId[p.id] : null) ?? byName[p.name];
+          if (srv == null) return p;
+          final avail = srv['is_available'] != false;
+          final srvStock = (srv['stock'] as num?)?.toInt() ?? p.stock;
+          return Product(
+            id: p.id,
+            name: p.name,
+            category: p.category,
+            price: p.price,
+            image: p.image,
+            description: p.description,
+            stock: avail ? srvStock : 0,
+            isAvailable: avail,
+          );
+        }).toList();
+      }
+    } catch (e) {
+      debugPrint('Could not fetch product availability from server: $e');
+    }
+
+    return localProducts;
   }
 
   Future<Product?> getProduct(int id) async {

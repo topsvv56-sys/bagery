@@ -7,6 +7,7 @@ class Product {
   final String image;
   final String description;
   final int stock;
+  final bool isAvailable;
 
   const Product({
     this.id,
@@ -16,6 +17,7 @@ class Product {
     required this.image,
     required this.description,
     required this.stock,
+    this.isAvailable = true,
   });
 
   factory Product.fromMap(Map<String, Object?> m) => Product(
@@ -26,6 +28,7 @@ class Product {
         image: m['image'] as String,
         description: (m['description'] as String?) ?? '',
         stock: (m['stock'] as num).toInt(),
+        isAvailable: m['is_available'] == null ? true : m['is_available'] == true || m['is_available'] == 1,
       );
 
   Map<String, Object?> toMap() => {
