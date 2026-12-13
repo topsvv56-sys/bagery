@@ -5,6 +5,7 @@ import '../data/database_helper.dart';
 import '../models/models.dart';
 import '../theme.dart';
 import '../widgets/widgets.dart';
+import 'login_page.dart';
 import 'product_detail_page.dart';
 
 /// หน้าหลัก: แบนเนอร์ • ช่องค้นหา • หมวดหมู่ • สินค้าแนะนำ
@@ -139,12 +140,35 @@ class _HomePageState extends State<HomePage> {
                             ],
                           ),
                         ),
-                        CircleAvatar(
-                          radius: 24,
-                          backgroundColor: AppColors.butter,
-                          child: const Icon(
-                            Icons.storefront,
-                            color: AppColors.caramel,
+                        Tooltip(
+                          message: 'ກັບໄປໜ້າເຂົ້າສູ່ລະບົບ',
+                          child: InkWell(
+                            customBorder: const CircleBorder(),
+                            onTap: () {
+                              Navigator.of(context).pushReplacement(
+                                PageRouteBuilder(
+                                  transitionDuration: const Duration(
+                                    milliseconds: 400,
+                                  ),
+                                  pageBuilder: (_, animation, _) =>
+                                      const LoginPage(),
+                                  transitionsBuilder:
+                                      (_, animation, _, child) =>
+                                          FadeTransition(
+                                            opacity: animation,
+                                            child: child,
+                                          ),
+                                ),
+                              );
+                            },
+                            child: const CircleAvatar(
+                              radius: 24,
+                              backgroundColor: AppColors.butter,
+                              child: Icon(
+                                Icons.storefront,
+                                color: AppColors.caramel,
+                              ),
+                            ),
                           ),
                         ),
                       ],

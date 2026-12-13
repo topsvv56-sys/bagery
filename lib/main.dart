@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'data/db_factory.dart';
-import 'pages/main_shell.dart';
+import 'pages/login_page.dart';
 import 'theme.dart';
 
 void main() {
@@ -19,7 +19,7 @@ class BakeryApp extends StatelessWidget {
       title: 'Sweet Crumb Bakery',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      home: const MainShell(),
+      home: const LoginPage(),
     );
   }
 }
